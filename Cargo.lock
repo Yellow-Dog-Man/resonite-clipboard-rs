@@ -323,8 +323,8 @@ dependencies = [
 ]
 
 [[package]]
-name = "resoniteclipboard-rs"
-version = "0.1.0"
+name = "resonite_clipboard-rs"
+version = "0.1.1"
 dependencies = [
  "libc",
  "safer-ffi",
