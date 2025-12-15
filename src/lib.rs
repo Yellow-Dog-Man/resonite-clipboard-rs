@@ -14,7 +14,7 @@ pub extern "C" fn copy_auto(data: *const c_uchar, data_length: u32) {
         copy::MimeType::Autodetect,
     ) {
         Ok(_) => println!("copy success"),
-        Err(_) => todo!("copy failure"),
+        Err(e) => eprintln!("copy failure: {}", e),
     }
 }
 
@@ -26,7 +26,7 @@ pub extern "C" fn copy_text(data: *const c_char) {
         copy::MimeType::Text,
     ) {
         Ok(_) => println!("copy success"),
-        Err(_) => todo!("copy failure"),
+        Err(e) => eprintln!("copy failure: {}",e),
     }
 }
 
@@ -44,7 +44,7 @@ pub extern "C" fn copy_with_type(
     };
     match Options::new().copy(wl_clipboard_rs::copy::Source::Bytes(a.into()), mime_type) {
         Ok(_) => println!("copy success"),
-        Err(_) => todo!("copy failure"),
+        Err(e) => eprintln!("copy failure: {}", e),
     }
 }
 
@@ -52,8 +52,8 @@ pub extern "C" fn copy_with_type(
 pub extern "C" fn available_mime_types(size: *mut u32) -> *const c_uchar {
     let mime_types = match get_mime_types(ClipboardType::Regular, Seat::Unspecified) {
         Ok(t) => t,
-        Err(_) => {
-            println!("get mime types failure");
+        Err(e) => {
+            eprintln!("get mime types failure: {}",e);
             return null();
         }
     };
@@ -108,11 +108,12 @@ fn paste(mime_type: paste::MimeType) -> (*const c_uchar, usize) {
                         std::slice::from_raw_parts_mut::<u8>(allocated.cast(), contents.len())
                     };
                     allocated_slice.copy_from_slice(&contents);
-                    (allocated.cast(), contents.len())
+                    return (allocated.cast(), contents.len())
                 }
-                Err(_) => todo!("paste failure"),
+                Err(e) => eprintln!("paste failure {}",e),
             }
         }
-        Err(_) => todo!("paste failure"),
+        Err(e) => eprintln!("paste failure: {}",e),
     }
+    (null(),0)
 }
