@@ -9,5 +9,6 @@ crate-type = ["dylib"]
 
 [dependencies]
 safer-ffi = "0.1.13"
-wl-clipboard-rs = "0.9.2"
+wl-clipboard-rs = "0.9.3"
 libc = "0.2.175"
+arboard = { version = "3.6.1", default-features = false, features = ["wayland-data-control"] }
